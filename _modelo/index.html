@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{idioma}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{metadados}}
+  <link rel="icon" href="{{favicon}}">
+  <link rel="stylesheet" href="assets/tema.css">
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script type="module" src="assets/interface.js"></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="cabecalho"></div>
+  <main id="conteudo" tabindex="-1">
+    <h1 class="sr-only">{{nome}}</h1>
+    <section {{ocultarCampanhas}} class="hero container" id="campanhas" aria-label="{{campanhaRotulo}}"></section>
+    <section class="benefits" aria-label="Condições comerciais">
+      <div class="container benefits-inner">
+        <p><strong>Compre no varejo</strong><span>Escolha seu modelo favorito</span></p>
+        <p {{ocultarAtacado}}><strong>{{revenda}}</strong><span data-minimo></span></p>
+        <p><strong>Entrega e troca</strong><span>{{rotuloEntrega}}</span></p>
+      </div>
+    </section>
+    <section {{ocultarColecoes}} class="container section-space" id="colecoes" aria-labelledby="titulo-colecoes">
+      <p class="eyebrow">{{colecoes}}</p>
+      <h2 id="titulo-colecoes">Nossas coleções</h2>
+      <div class="collection-grid" id="lista-colecoes"></div>
+    </section>
+    <section {{ocultarSelecoes}} class="edits" aria-label="Lançamentos e ofertas">
+      <div class="container edits-inner">
+        <article {{ocultarLancamentos}}><p class="eyebrow">Novidades</p><h2>Lançamentos</h2><ul class="edit-products" id="selecao-lancamentos"></ul><a href="#catalogo" data-filtro="lancamentos">Ver lançamentos</a></article>
+        <article {{ocultarOfertas}}><p class="eyebrow">{{selecao}}</p><h2>Ofertas</h2><ul class="edit-products" id="selecao-ofertas"></ul><a href="#catalogo" data-filtro="ofertas">Ver ofertas</a></article>
+      </div>
+    </section>
+    <section class="container section-space" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="section-heading">
+        <div><p class="eyebrow">{{catalogo}}</p><h2 id="titulo-catalogo" tabindex="-1">Todos os produtos</h2></div>
+        <p id="resultado" role="status"></p>
+      </div>
+      <div class="catalog-layout">
+        <details class="filters" id="painel-filtros" open>
+          <summary>Filtros e ordenação</summary>
+          <form id="filtros">
+            <label>Categoria<select name="categoria"><option value="">Todas</option></select></label>
+            <label>{{tamanho}}<select name="tamanho"><option value="">Todos</option></select></label>
+            <label>{{cor}}<select name="cor"><option value="">Todas</option></select></label>
+            <label>Preço mínimo ({{moeda}})<input name="minimo" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+            <label>Preço até <output id="preco-valor" for="preco"></output><input id="preco" name="maximo" type="range" min="0" max="20000" value="20000" step="100"></label>
+            <label>Ordenar por<select name="ordem"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
+            <label {{ocultarOfertas}} class="check"><input name="ofertas" type="checkbox"> Somente ofertas</label>
+            <label {{ocultarLancamentos}} class="check"><input name="lancamentos" type="checkbox"> Somente lançamentos</label>
+            <button type="reset" class="button outline">Limpar filtros</button>
+          </form>
+        </details>
+        <div><ul class="product-grid" id="produtos"></ul><div id="vazio" class="empty" hidden><h3>Nenhum produto encontrado</h3><p>Experimente outra busca ou ajuste os filtros.</p><button type="button" class="button outline" id="limpar-vazio">Limpar filtros</button></div></div>
+      </div>
+      <noscript><p>Ative o JavaScript para pesquisar e navegar no catálogo.</p></noscript>
+    </section>
+  </main>
+  <div id="rodape"></div>
+</body>
+</html>

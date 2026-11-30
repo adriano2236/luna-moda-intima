@@ -1,4 +1,4 @@
-import { cores, loja } from './config.js';
+import { cores, demonstracao, loja, recursos } from './config.js';
 import { porId, produtos } from './produtos.js';
 
 const moeda = new Intl.NumberFormat(loja.idioma, { style: 'currency', currency: loja.moeda });
@@ -40,8 +40,8 @@ function carregar() {
       if (item && valido(item) && quantidadeValida(item.quantidade)) itens.set(chave(item), item);
     }
     return {
-      modo: salvo.modo === 'atacado' ? 'atacado' : 'varejo',
-      favoritos: [...new Set(Array.isArray(salvo.favoritos) ? salvo.favoritos.filter(id => porId.has(id)) : [])],
+      modo: recursos.atacado && salvo.modo === 'atacado' ? 'atacado' : 'varejo',
+      favoritos: !recursos.favoritos ? [] : [...new Set(Array.isArray(salvo.favoritos) ? salvo.favoritos.filter(id => porId.has(id)) : [])],
       itens: [...itens.values()],
     };
   } catch {
@@ -61,13 +61,13 @@ function atualizar() {
 }
 
 export function mudarModo(modo) {
-  if (modo === estado.modo || !['varejo', 'atacado'].includes(modo)) return;
+  if ((!recursos.atacado && modo === 'atacado') || modo === estado.modo || !['varejo', 'atacado'].includes(modo)) return;
   estado.modo = modo;
   atualizar();
 }
 
 export function favoritar(id) {
-  if (!porId.has(id)) return;
+  if (!recursos.favoritos || !porId.has(id)) return;
   estado.favoritos = estado.favoritos.includes(id)
     ? estado.favoritos.filter(favorito => favorito !== id)
     : [...estado.favoritos, id];
@@ -111,10 +111,10 @@ export function resumo() {
 
 export function mensagemPedido(pedido) {
   return [
-    'Pedido demonstrativo ' + loja.nome + ' · ' + estado.modo,
+    (demonstracao ? 'Pedido demonstrativo ' : 'Solicitação de pedido ') + loja.nome + ' · ' + estado.modo,
     ...pedido.itens.map(item => `${item.quantidade} × ${item.produto.nome} (${item.produto.codigo}, ${cores[item.cor][0]}, ${item.tamanho}) · ${dinheiro(item.subtotal)}`),
-    'Frete demonstrativo: ' + dinheiro(pedido.frete),
-    'Total demonstrativo: ' + dinheiro(pedido.total),
-    'Simulação de portfólio.',
+    (demonstracao ? 'Frete demonstrativo: ' : 'Frete: ') + dinheiro(pedido.frete),
+    (demonstracao ? 'Total demonstrativo: ' : 'Total estimado: ') + dinheiro(pedido.total),
+    demonstracao ? 'Simulação de portfólio.' : 'Aguardo a confirmação das condições pela loja.',
   ].join('\n');
 }

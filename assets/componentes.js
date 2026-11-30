@@ -1,6 +1,6 @@
-import { cores } from './config.js';
+import { cores, recursos } from './config.js';
 import { dinheiro, estado } from './comercio.js';
-import { foto } from './produtos.js';
+import { escapar } from './html.js';
 
 const desenhos = {
   busca: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
@@ -20,12 +20,13 @@ export const estiloCor = cor => '--cor:' + cores[cor][1];
 export const nomeCor = cor => cores[cor][0];
 
 export function favorito(produto) {
+  if (!recursos.favoritos) return '';
   const marcado = estado.favoritos.includes(produto.id);
-  return `<button type="button" class="icon-button favorite" data-favorito="${produto.id}" aria-pressed="${marcado}" aria-label="Favoritar ${produto.nome}">${icone('coracao')}</button>`;
+  return `<button type="button" class="icon-button favorite" data-favorito="${produto.id}" aria-pressed="${marcado}" aria-label="Favoritar ${escapar(produto.nome)}">${icone('coracao')}</button>`;
 }
 
 export function precos(produto) {
-  const anterior = estado.modo === 'varejo' && produto.anterior
+  const anterior = recursos.ofertas && estado.modo === 'varejo' && produto.anterior
     ? `<del><span class="sr-only">Preço anterior </span>${dinheiro(produto.anterior)}</del>` : '';
   return `${anterior}<strong>${dinheiro(produto[estado.modo])}</strong>`;
 }
@@ -33,19 +34,19 @@ export function precos(produto) {
 export function cartao(produto) {
   const principal = produto.variantes[0];
   const link = linkProduto(produto.id);
-  const selo = produto.lancamento ? 'Lançamento' : produto.anterior ? 'Oferta' : '';
+  const selo = recursos.lancamentos && produto.lancamento ? 'Lançamento' : recursos.ofertas && produto.anterior ? 'Oferta' : '';
   return `<li class="product-card">
     <div class="card-visual">
-      <a href="${link}" tabindex="-1" aria-hidden="true"><img src="${foto(principal.arquivo)}" alt="" loading="lazy" decoding="async"></a>
+      <a href="${link}" tabindex="-1" aria-hidden="true"><img src="${escapar(principal.arquivo)}" alt="" loading="lazy" decoding="async"></a>
       ${selo ? `<span class="badge">${selo}</span>` : ''}
       ${favorito(produto)}
     </div>
     <div class="card-copy">
-      <h3><a href="${link}">${produto.nome}</a></h3>
+      <h3><a href="${link}">${escapar(produto.nome)}</a></h3>
       <p class="swatches"><span class="sr-only">Cores </span>${produto.variantes.map(({ cor }) =>
-        `<span class="swatch" style="${estiloCor(cor)}" title="${nomeCor(cor)}"><span class="sr-only">${nomeCor(cor)} </span></span>`).join('')}</p>
+        `<span class="swatch" style="${estiloCor(cor)}" title="${escapar(nomeCor(cor))}"><span class="sr-only">${escapar(nomeCor(cor))} </span></span>`).join('')}</p>
       <p class="price">${precos(produto)}</p>
-      <a class="detail-link" href="${link}" aria-label="Ver detalhes de ${produto.nome}">Ver detalhes <span aria-hidden="true">›</span></a>
+      <a class="detail-link" href="${link}" aria-label="Ver detalhes de ${escapar(produto.nome)}">Ver detalhes <span aria-hidden="true">›</span></a>
     </div>
   </li>`;
 }
@@ -62,7 +63,7 @@ export function anunciar(texto) {
 
 export function dialogo(id, titulo, corpo, classe = '') {
   return `<dialog id="${id}" class="${classe}" aria-labelledby="${id}-titulo">
-    <div class="dialog-head"><h2 id="${id}-titulo">${titulo}</h2><form method="dialog"><button class="icon-button close" type="submit" aria-label="Fechar">×</button></form></div>
+    <div class="dialog-head"><h2 id="${id}-titulo">${escapar(titulo)}</h2><form method="dialog"><button class="icon-button close" type="submit" aria-label="Fechar">×</button></form></div>
     ${corpo}
   </dialog>`;
 }

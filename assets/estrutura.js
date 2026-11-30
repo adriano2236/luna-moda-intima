@@ -1,34 +1,44 @@
-import { categorias, loja, medidas } from './config.js';
+import { categorias, contatos, demonstracao, loja, medidas, recursos, textos, urlWhatsApp } from './config.js';
 import { dinheiro, estado, favoritar, mudarModo, resumo } from './comercio.js';
 import { anunciar, atualizarFavoritos, cartao, dialogo, icone } from './componentes.js';
+import { escapar } from './html.js';
 import { porId } from './produtos.js';
 
 const categoriasMenu = Object.entries(categorias).map(([id, nome]) =>
-  `<a href="index.html?categoria=${id}#catalogo" data-categoria="${id}">${nome}</a>`).join('');
+  `<a href="index.html?categoria=${id}#catalogo" data-categoria="${id}">${escapar(nome)}</a>`).join('');
+
+const marca = loja.logo
+  ? `<img src="${escapar(loja.logo)}" alt="${escapar(loja.nome)}">`
+  : `<span>${escapar(loja.marca)}</span><small>${escapar(loja.assinatura)}</small>`;
+const contato = urlWhatsApp();
+const clienteDemo = demonstracao && recursos.cliente;
+const newsletterDemo = demonstracao && recursos.newsletter;
+const redes = (demonstracao ? [] : contatos.redes).map(rede =>
+  `<a href="${escapar(rede.url)}" rel="noopener noreferrer">${escapar(rede.nome)}</a>`).join('');
 
 export function iniciarEstrutura() {
   document.getElementById('cabecalho').innerHTML = `<header class="site-header">
-    <p class="demo-strip">Loja fictícia para portfólio <span>·</span> Preços e condições demonstrativos</p>
+    ${demonstracao ? '<p class="demo-strip">Loja fictícia para portfólio <span>·</span> Preços e condições demonstrativos</p>' : ''}
     <div class="container header-main">
-      <a class="wordmark" href="index.html" aria-label="Luna Moda Íntima, início"><span>LUNA</span><small>Moda íntima</small></a>
+      <a class="wordmark" href="index.html" aria-label="${escapar(loja.nome)}, início">${marca}</a>
       <form class="search" id="busca-loja" action="index.html#catalogo" method="get" role="search">
         <label class="sr-only" for="busca">Pesquisar produtos</label>
         <input id="busca" name="busca" type="search" placeholder="Busque por nome, descrição ou código">
         <button class="icon-button" type="submit" aria-label="Pesquisar">${icone('busca')}</button>
       </form>
       <div class="header-actions">
-        <button class="icon-button" type="button" data-abrir="cliente" aria-label="Área de cliente">${icone('cliente')}</button>
-        <button class="icon-button" id="abrir-favoritos" type="button" data-abrir="favoritos" aria-label="Favoritos">${icone('coracao')}</button>
+        ${clienteDemo ? `<button class="icon-button" type="button" data-abrir="cliente" aria-label="Área de cliente">${icone('cliente')}</button>` : ''}
+        <button class="icon-button" id="abrir-favoritos" ${recursos.favoritos ? '' : 'hidden'} type="button" data-abrir="favoritos" aria-label="Favoritos">${icone('coracao')}</button>
         <button class="basket-button" id="abrir-sacola" type="button" data-abrir="sacola">${icone('sacola')} <span><span id="contagem-sacola">0 itens</span><strong id="total-sacola"></strong></span></button>
       </div>
     </div>
     <div class="nav-band"><div class="container nav-inner">
       <nav aria-label="Categorias e coleções">
         <details id="menu-loja" open><summary>${icone('menu')} Categorias</summary>
-          <div class="nav-links">${categoriasMenu}<a href="index.html?ofertas=1#catalogo" data-filtro="ofertas">Ofertas</a></div>
+          <div class="nav-links">${categoriasMenu}${recursos.ofertas ? '<a href="index.html?ofertas=1#catalogo" data-filtro="ofertas">Ofertas</a>' : ''}</div>
         </details>
       </nav>
-      <fieldset class="mode-switch"><legend class="sr-only">Modalidade de compra</legend>
+      <fieldset class="mode-switch" ${recursos.atacado ? '' : 'hidden'}><legend class="sr-only">Modalidade de compra</legend>
         <label><input type="radio" name="modalidade" value="varejo">Varejo</label>
         <label><input type="radio" name="modalidade" value="atacado">Atacado</label>
       </fieldset>
@@ -36,26 +46,39 @@ export function iniciarEstrutura() {
   </header>`;
   document.getElementById('rodape').innerHTML = `<footer class="site-footer">
     <div class="container footer-inner">
-      <div><p class="wordmark"><span>LUNA</span><small>Moda íntima</small></p><p>Uma loja fictícia de moda íntima desenvolvida para portfólio.</p></div>
+      <div><p class="wordmark">${marca}</p><p>${escapar(textos.rodape)}</p>${redes ? `<div class="social-links" aria-label="Redes sociais" role="group">${redes}</div>` : ''}</div>
       <nav aria-label="Informações da loja"><h2>Informações</h2>
-        <button type="button" data-abrir="institucional">Sobre a Luna</button><button type="button" data-abrir="faq">Perguntas frequentes</button>
-        <button type="button" data-abrir="medidas">Guia de medidas</button><button type="button" data-abrir="entrega">Entrega e troca</button>
+        <button type="button" data-abrir="institucional">${escapar(textos.sobreTitulo)}</button><button type="button" data-abrir="faq">Perguntas frequentes</button>
+        <button type="button" data-abrir="medidas" ${recursos.medidas ? '' : 'hidden'}>Guia de medidas</button><button type="button" data-abrir="entrega">Entrega e troca</button>
       </nav>
-      <div><h2>Newsletter de demonstração</h2><form id="newsletter"><label for="newsletter-exemplo">E-mail fictício</label><div class="newsletter-row"><input id="newsletter-exemplo" type="email" placeholder="exemplo@example.com" autocomplete="off" required><button class="button primary" type="submit">Simular</button></div><p id="newsletter-status" role="status">O endereço digitado é descartado ao concluir a simulação.</p></form></div>
+      ${newsletterDemo ? '<div><h2>Newsletter de demonstração</h2><form id="newsletter"><label for="newsletter-exemplo">E-mail fictício</label><div class="newsletter-row"><input id="newsletter-exemplo" type="email" placeholder="exemplo@example.com" autocomplete="off" required><button class="button primary" type="submit">Simular</button></div><p id="newsletter-status" role="status">O endereço digitado é descartado ao concluir a simulação.</p></form></div>' : ''}
     </div>
-    <div class="container footer-bottom"><span>© Luna Moda Íntima</span><a href="#inicio" id="voltar-topo">Voltar ao topo ↑</a></div>
+    <div class="container footer-bottom"><span>© ${escapar(loja.nome)}</span><a href="#inicio" id="voltar-topo">Voltar ao topo ↑</a></div>
   </footer>
   <button type="button" class="top-float" id="topo-flutuante" aria-label="Voltar ao topo" hidden>↑</button>
-  <button type="button" class="support-float" data-abrir="atendimento">${icone('conversa')} <span>Atendimento</span></button>
+  <button type="button" class="support-float" ${recursos.atendimento ? '' : 'hidden'} data-abrir="atendimento">${icone('conversa')} <span>Atendimento</span></button>
   <p class="sr-only" id="aviso-loja" role="status"></p>
-  ${dialogo('cliente', 'Área de cliente', `<div class="dialog-body"><p>Você está navegando como visitante demonstrativo. Esta área simula as opções de uma conta, sem cadastro ou autenticação.</p><dl><dt>Perfil</dt><dd>Visitante Luna</dd><dt>Pedidos</dt><dd>Nenhuma compra real disponível.</dd></dl><p>Na modalidade de revenda, o pedido simulado exige pelo menos ${loja.minimoAtacado} peças.</p></div>`)}
+  ${clienteDemo ? dialogo('cliente', 'Área de cliente', `<div class="dialog-body"><p>Você está navegando como visitante demonstrativo. Esta área simula as opções de uma conta, sem cadastro ou autenticação.</p><dl><dt>Perfil</dt><dd>${escapar(textos.visitante)}</dd><dt>Pedidos</dt><dd>Nenhuma compra real disponível.</dd></dl>${recursos.atacado ? `<p>Na modalidade de revenda, o pedido simulado exige pelo menos ${loja.minimoAtacado} peças.</p>` : ''}</div>`) : ''}
   ${dialogo('favoritos', 'Meus favoritos', '<div class="dialog-body" id="lista-favoritos"></div>')}
   ${dialogo('sacola', 'Sua sacola', '<div class="dialog-body" id="conteudo-sacola"></div>', 'wide-dialog')}
-  ${dialogo('atendimento', 'Atendimento demonstrativo', '<div class="dialog-body"><p>Este canal faz parte do portfólio Luna. Você pode preparar e copiar uma mensagem de pedido pela sacola.</p><button type="button" class="button primary" data-abrir="sacola">Abrir sacola</button></div>')}
-  ${dialogo('institucional', 'Sobre a Luna', '<div class="dialog-body"><p>A Luna é uma marca fictícia criada para demonstrar um e-commerce de moda íntima com catálogo, variantes, varejo e revenda.</p></div>')}
-  ${dialogo('faq', 'Perguntas frequentes', `<div class="dialog-body faq"><details><summary>Posso fazer uma compra real?</summary><p>A sacola e a finalização são simulações. Nenhum pagamento é processado.</p></details><details><summary>Como funciona o atacado?</summary><p>Ative o modo Atacado e escolha pelo menos ${loja.minimoAtacado} peças. O preço de todas as peças da sacola é atualizado automaticamente.</p></details><details><summary>Onde ficam meus favoritos?</summary><p>Os favoritos e a sacola são guardados neste navegador.</p></details></div>`)}
-  ${dialogo('medidas', 'Guia de medidas demonstrativo', `<div class="dialog-body"><p>Medidas corporais em centímetros para ilustrar a experiência.</p><table><thead><tr><th scope="col">Tam.</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead><tbody>${medidas.map(([tam, busto, cintura, quadril]) => `<tr><th scope="row">${tam}</th><td>${busto}</td><td>${cintura}</td><td>${quadril}</td></tr>`).join('')}</tbody></table></div>`)}
-  ${dialogo('entrega', 'Entrega e troca', `<div class="dialog-body"><p>Na demonstração, o frete é de ${dinheiro(loja.frete)}. O prazo fictício de entrega é de ${loja.prazoEntrega} e a solicitação de troca pode ser simulada em até ${loja.diasTroca} dias após o recebimento.</p></div>`)}`;
+  ${dialogo('atendimento', demonstracao ? 'Atendimento demonstrativo' : 'Atendimento', `<div class="dialog-body">
+    <p>${demonstracao ? 'Este canal faz parte do portfólio. Você pode preparar e copiar uma mensagem de pedido pela sacola.' :
+      'Você pode preparar uma solicitação de pedido pela sacola.'}</p>
+    ${contato ? `<a class="button primary" href="${escapar(contato)}" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>` : ''}
+    <button type="button" class="button outline" data-abrir="sacola">Abrir sacola</button></div>`)}
+  ${dialogo('institucional', textos.sobreTitulo, `<div class="dialog-body"><p>${escapar(textos.sobre)}</p></div>`)}
+  ${dialogo('faq', 'Perguntas frequentes', `<div class="dialog-body faq">
+    <details><summary>Como funciona o pedido?</summary><p>${demonstracao ? 'A sacola e a finalização são simulações. Nenhum pagamento é processado.' :
+      'A sacola prepara uma solicitação. Preço, disponibilidade e entrega dependem da confirmação da loja.'}</p></details>
+    ${recursos.atacado ? `<details><summary>Como funciona o atacado?</summary><p>Ative o modo Atacado e escolha pelo menos ${loja.minimoAtacado} peças. O preço de todas as peças da sacola é atualizado automaticamente.</p></details>` : ''}
+    ${recursos.favoritos ? '<details><summary>Onde ficam meus favoritos?</summary><p>Os favoritos e a sacola são guardados neste navegador.</p></details>' : ''}
+  </div>`)}
+  ${recursos.medidas ? dialogo('medidas', medidas.titulo, `<div class="dialog-body"><p>${escapar(medidas.descricao)}</p><table>
+    <thead><tr>${medidas.colunas.map(coluna => `<th scope="col">${escapar(coluna)}</th>`).join('')}</tr></thead>
+    <tbody>${medidas.linhas.map(([titulo, ...celulas]) => `<tr><th scope="row">${escapar(titulo)}</th>${celulas.map(celula => `<td>${escapar(celula)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`) : ''}
+  ${dialogo('entrega', 'Entrega e troca', `<div class="dialog-body"><p>${demonstracao ? 'Na demonstração, o frete é de' : 'O frete estimado é de'} ${dinheiro(loja.frete)}.
+    Prazo ${demonstracao ? 'fictício ' : 'estimado '}de entrega: ${escapar(loja.prazoEntrega)}. Prazo para solicitar troca: até ${loja.diasTroca} dias após o recebimento.</p></div>`)}`;
 
   const menu = document.getElementById('menu-loja');
   const compacto = matchMedia('(max-width: 47.999rem)');
@@ -91,7 +114,7 @@ export function iniciarEstrutura() {
     mudarModo(evento.target.value);
     anunciar('Modalidade atual: ' + evento.target.value + '. Preços atualizados.');
   });
-  document.getElementById('newsletter').addEventListener('submit', evento => {
+  document.getElementById('newsletter')?.addEventListener('submit', evento => {
     evento.preventDefault();
     evento.target.reset();
     document.getElementById('newsletter-status').textContent = 'Inscrição demonstrativa concluída. O endereço foi descartado.';

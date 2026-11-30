@@ -1,0 +1,174 @@
+{
+  "loja": {
+    "nome": "Vereda Botânica",
+    "chaveLocal": "vereda-fixture-v1",
+    "moeda": "BRL",
+    "idioma": "pt-BR",
+    "minimoAtacado": 4,
+    "maximoPorVariante": 99,
+    "intervaloCampanha": 7000,
+    "frete": 1250,
+    "prazoEntrega": "3 a 6 dias úteis",
+    "diasTroca": 14,
+    "perfil": "comercial",
+    "marca": "VEREDA",
+    "assinatura": "Cuidados botânicos",
+    "logo": null,
+    "favicon": "assets/vereda-oleo.webp"
+  },
+  "tema": {
+    "surface": "#f2f6ef",
+    "accent": "#c8dccf",
+    "primary": "#315e4b",
+    "ink": "#24382e",
+    "paper": "#ffffff",
+    "border": "#c9d9cb",
+    "muted": "#4b6054",
+    "soft": "#e1eee6",
+    "separator": "#a9bfb0",
+    "footerText": "#e1eee6",
+    "footerBorder": "#6b8575",
+    "inputBorder": "#789482",
+    "swatchBorder": "#567763",
+    "disabled": "#dce7dd",
+    "backdrop": "#24382eb8",
+    "headingFont": "Verdana, sans-serif",
+    "bodyFont": "Arial, sans-serif"
+  },
+  "seo": {
+    "titulo": "Vereda Botânica | Cuidados pessoais",
+    "descricao": "Catálogo fictício de cuidados botânicos para validação local.",
+    "tituloSocial": "Vereda Botânica",
+    "descricaoSocial": "Óleos, cremes e sabonetes.",
+    "url": null,
+    "imagem": "assets/vereda-creme.webp",
+    "altImagem": "Pote ilustrativo de creme Vereda",
+    "locale": "pt_BR"
+  },
+  "textos": {
+    "sobreTitulo": "Sobre a Vereda",
+    "sobre": "Marca fictícia criada para validar localmente a reutilização em cosméticos.",
+    "rodape": "Identidade fictícia de cuidados pessoais.",
+    "visitante": "Visitante Vereda",
+    "campanhaRotulo": "Campanha de cuidados",
+    "revenda": "Atacado Vereda",
+    "colecoes": "Rotinas botânicas",
+    "selecao": "Seleção botânica",
+    "catalogo": "Cuidados pessoais",
+    "tamanho": "Apresentação",
+    "cor": "Variante"
+  },
+  "recursos": {
+    "atacado": false,
+    "favoritos": false,
+    "campanhas": true,
+    "colecoes": true,
+    "ofertas": false,
+    "lancamentos": false,
+    "atendimento": true,
+    "cliente": true,
+    "newsletter": true,
+    "medidas": false
+  },
+  "contatos": {
+    "whatsapp": null,
+    "redes": []
+  },
+  "categorias": {
+    "corpo": "Cuidados para o corpo",
+    "banho": "Banho botânico"
+  },
+  "colecoes": [
+    {
+      "categoria": "corpo",
+      "nome": "Ritual de cuidado",
+      "imagem": "assets/vereda-creme.webp"
+    },
+    {
+      "categoria": "banho",
+      "nome": "Rotina de banho",
+      "imagem": "assets/vereda-sabonete.webp"
+    }
+  ],
+  "cores": {
+    "lavanda": [
+      "Lavanda",
+      "#6e6484"
+    ],
+    "neutro": [
+      "Sem fragrância",
+      "#c9ac83"
+    ]
+  },
+  "medidas": null,
+  "campanhas": [
+    {
+      "linha": "Cuidado botânico",
+      "titulo": "Um tempo para você.",
+      "texto": "Crie seu ritual de cuidado pessoal.",
+      "imagem": "assets/vereda-oleo.webp",
+      "alt": "Frasco ilustrativo de óleo botânico",
+      "acao": "Ver cuidados",
+      "filtro": "",
+      "legenda": "Imagem ilustrativa da marca fictícia"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "oleo",
+      "codigo": "VER-101",
+      "nome": "Óleo botânico",
+      "categoria": "corpo",
+      "descricao": "Óleo para compor um ritual de cuidado e massagem.",
+      "tamanhos": [
+        "30 ml",
+        "60 ml"
+      ],
+      "varejo": 6900,
+      "variantes": [
+        {
+          "cor": "lavanda",
+          "arquivo": "assets/vereda-oleo.webp"
+        },
+        {
+          "cor": "neutro",
+          "arquivo": "assets/vereda-oleo.webp"
+        }
+      ]
+    },
+    {
+      "id": "creme",
+      "codigo": "VER-102",
+      "nome": "Creme suave",
+      "categoria": "corpo",
+      "descricao": "Creme corporal para o cuidado diário.",
+      "tamanhos": [
+        "150 g"
+      ],
+      "varejo": 5290,
+      "variantes": [
+        {
+          "cor": "neutro",
+          "arquivo": "assets/vereda-creme.webp"
+        }
+      ]
+    },
+    {
+      "id": "sabonete",
+      "codigo": "VER-103",
+      "nome": "Sabonete botânico",
+      "categoria": "banho",
+      "descricao": "Sabonete em barra de lavagem suave.",
+      "tamanhos": [
+        "90 g"
+      ],
+      "varejo": 2490,
+      "variantes": [
+        {
+          "cor": "lavanda",
+          "arquivo": "assets/vereda-sabonete.webp"
+        }
+      ]
+    }
+  ]
+}

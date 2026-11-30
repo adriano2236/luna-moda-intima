@@ -9,10 +9,13 @@
   <meta property="og:description" content="Loja demonstrativa de moda íntima para portfólio.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://adriano2236.github.io/luna-moda-intima/">
   <meta property="og:image" content="https://adriano2236.github.io/luna-moda-intima/assets/compartilhamento.jpg">
+  <meta property="og:image:alt" content="Conjunto rosé da coleção Luna">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F8F3EF">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f8f3ef">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/tema.css">
   <link rel="stylesheet" href="assets/estilos.css">
   <script type="module" src="assets/interface.js"></script>
 </head>
@@ -22,10 +25,10 @@
   <main id="conteudo" tabindex="-1">
     <h1 class="sr-only">Luna Moda Íntima</h1>
     <section class="hero container" id="campanhas" aria-label="Campanhas da Luna"></section>
-    <section class="benefits" aria-label="Condições comerciais demonstrativas">
+    <section class="benefits" aria-label="Condições comerciais">
       <div class="container benefits-inner">
         <p><strong>Compre no varejo</strong><span>Escolha seu modelo favorito</span></p>
-        <p><strong>Revenda Luna</strong><span data-minimo></span></p>
+        <p ><strong>Revenda Luna</strong><span data-minimo></span></p>
         <p><strong>Entrega e troca</strong><span>Consulte as condições fictícias</span></p>
       </div>
     </section>
@@ -36,8 +39,8 @@
     </section>
     <section class="edits" aria-label="Lançamentos e ofertas">
       <div class="container edits-inner">
-        <article><p class="eyebrow">Novidades</p><h2>Lançamentos</h2><ul class="edit-products" id="selecao-lancamentos"></ul><a href="#catalogo" data-filtro="lancamentos">Ver lançamentos</a></article>
-        <article><p class="eyebrow">Seleção Luna</p><h2>Ofertas</h2><ul class="edit-products" id="selecao-ofertas"></ul><a href="#catalogo" data-filtro="ofertas">Ver ofertas</a></article>
+        <article ><p class="eyebrow">Novidades</p><h2>Lançamentos</h2><ul class="edit-products" id="selecao-lancamentos"></ul><a href="#catalogo" data-filtro="lancamentos">Ver lançamentos</a></article>
+        <article ><p class="eyebrow">Seleção Luna</p><h2>Ofertas</h2><ul class="edit-products" id="selecao-ofertas"></ul><a href="#catalogo" data-filtro="ofertas">Ver ofertas</a></article>
       </div>
     </section>
     <section class="container section-space" id="catalogo" aria-labelledby="titulo-catalogo">
@@ -52,7 +55,7 @@
             <label>Categoria<select name="categoria"><option value="">Todas</option></select></label>
             <label>Tamanho<select name="tamanho"><option value="">Todos</option></select></label>
             <label>Cor<select name="cor"><option value="">Todas</option></select></label>
-            <label>Preço mínimo em reais<input name="minimo" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+            <label>Preço mínimo (BRL)<input name="minimo" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
             <label>Preço até <output id="preco-valor" for="preco"></output><input id="preco" name="maximo" type="range" min="0" max="20000" value="20000" step="100"></label>
             <label>Ordenar por<select name="ordem"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
             <label class="check"><input name="ofertas" type="checkbox"> Somente ofertas</label>
@@ -62,7 +65,7 @@
         </details>
         <div><ul class="product-grid" id="produtos"></ul><div id="vazio" class="empty" hidden><h3>Nenhum produto encontrado</h3><p>Experimente outra busca ou ajuste os filtros.</p><button type="button" class="button outline" id="limpar-vazio">Limpar filtros</button></div></div>
       </div>
-      <noscript><p>Ative o JavaScript para pesquisar e simular compras. A Luna é um projeto fictício.</p></noscript>
+      <noscript><p>Ative o JavaScript para pesquisar e navegar no catálogo.</p></noscript>
     </section>
   </main>
   <div id="rodape"></div>

@@ -1,7 +1,8 @@
-import { campanhas, categorias, cores, loja } from './config.js';
+import { campanhas, categorias, colecoes, cores, loja, recursos } from './config.js';
 import { dinheiro, estado, filtrar } from './comercio.js';
 import { cartao, linkProduto } from './componentes.js';
-import { foto, produtos } from './produtos.js';
+import { escapar } from "./html.js";
+import { produtos } from './produtos.js';
 
 function iniciarCampanhas() {
   const secao = document.getElementById('campanhas');
@@ -10,20 +11,21 @@ function iniciarCampanhas() {
   let pausado = movimentoReduzido.matches;
   let timer;
   secao.innerHTML = '<div id="campanha-slide"></div><div class="campaign-controls" role="group" aria-label="Controles do banner"><button type="button" data-passo="-1" aria-label="Campanha anterior">‹</button><span id="campanha-posicao"></span><button type="button" data-passo="1" aria-label="Próxima campanha">›</button><button type="button" id="pausar-campanha"></button></div>';
+  secao.querySelector(".campaign-controls").hidden = campanhas.length < 2;
   const slide = document.getElementById('campanha-slide');
   const posicao = document.getElementById('campanha-posicao');
   const pausa = document.getElementById('pausar-campanha');
 
   function mostrar() {
     const c = campanhas[atual];
-    slide.innerHTML = `<div class="hero-copy"><p class="eyebrow">${c.linha}</p><h2>${c.titulo}</h2><p>${c.texto}</p><a class="button primary" href="#catalogo" data-filtro="${c.filtro}">${c.acao} <span aria-hidden="true">›</span></a></div>
-      <figure class="hero-photo"><img src="${foto(c.imagem)}" alt="${c.alt}" fetchpriority="${atual === 0 ? 'high' : 'auto'}"><figcaption>Campanha demonstrativa</figcaption></figure>`;
+    slide.innerHTML = `<div class="hero-copy"><p class="eyebrow">${escapar(c.linha)}</p><h2>${escapar(c.titulo)}</h2><p>${escapar(c.texto)}</p><a class="button primary" href="#catalogo" data-filtro="${recursos[c.filtro] ? c.filtro : ''}">${escapar(c.acao)} <span aria-hidden="true">›</span></a></div>
+      <figure class="hero-photo"><img src="${escapar(c.imagem)}" alt="${escapar(c.alt)}" fetchpriority="${atual === 0 ? 'high' : 'auto'}"><figcaption>${escapar(c.legenda)}</figcaption></figure>`;
     posicao.textContent = `${atual + 1} / ${campanhas.length}`;
     pausa.textContent = pausado ? 'Reproduzir' : 'Pausar';
   }
   function agendar() {
     clearInterval(timer);
-    if (!pausado && !secao.contains(document.activeElement) && !secao.matches(':hover') && !document.hidden) {
+    if (campanhas.length > 1 && !pausado && !secao.contains(document.activeElement) && !secao.matches(':hover') && !document.hidden) {
       timer = setInterval(() => {
         atual = (atual + 1) % campanhas.length;
         mostrar();
@@ -56,11 +58,10 @@ function iniciarCampanhas() {
 }
 
 export function iniciarCatalogo() {
-  iniciarCampanhas();
+  if (recursos.campanhas && campanhas.length) iniciarCampanhas();
   document.querySelector('[data-minimo]').textContent = `Atacado a partir de ${loja.minimoAtacado} peças`;
-  document.getElementById('lista-colecoes').innerHTML = Object.entries(categorias).map(([id, nome]) => {
-    const { arquivo } = produtos.find(produto => produto.categoria === id).variantes[0];
-    return `<a href="?categoria=${id}#catalogo" data-categoria="${id}"><img src="${foto(arquivo)}" alt="" loading="lazy" decoding="async"><span>${nome} <span aria-hidden="true">›</span></span></a>`;
+  document.getElementById('lista-colecoes').innerHTML = colecoes.map(({ categoria: id, nome, imagem }) => {
+    return `<a href="?categoria=${id}#catalogo" data-categoria="${id}"><img src="${escapar(imagem)}" alt="" loading="lazy" decoding="async"><span>${escapar(nome)} <span aria-hidden="true">›</span></span></a>`;
   }).join('');
 
   for (const [id, selecionados] of Object.entries({
@@ -68,7 +69,7 @@ export function iniciarCatalogo() {
     ofertas: produtos.filter(produto => produto.anterior),
   })) {
     document.getElementById('selecao-' + id).innerHTML = selecionados.map(produto =>
-      `<li><a href="${linkProduto(produto.id)}">${produto.nome}</a></li>`).join('');
+      `<li><a href="${linkProduto(produto.id)}">${escapar(produto.nome)}</a></li>`).join('');
   }
 
   const form = document.getElementById('filtros');
@@ -78,7 +79,7 @@ export function iniciarCatalogo() {
   const preco = document.getElementById('preco');
   const painel = document.getElementById('painel-filtros');
   const params = new URLSearchParams(location.search);
-  const maximo = Math.ceil(Math.max(...produtos.map(produto => produto.varejo)) / 1000) * 1000;
+  const maximo = Math.ceil(Math.max(...produtos.map(p => Math.max(p.varejo, recursos.atacado ? p.atacado : 0))) / 1000) * 1000;
   preco.max = maximo;
   preco.defaultValue = maximo;
   const opcoes = (campo, valores) => {
@@ -89,7 +90,7 @@ export function iniciarCatalogo() {
   opcoes(form.elements.cor, Object.entries(cores).map(([id, [nome]]) => [id, nome]));
   busca.value = params.get('busca') || '';
   if (Object.hasOwn(categorias, params.get('categoria'))) form.elements.categoria.value = params.get('categoria');
-  form.elements.ofertas.checked = params.get('ofertas') === '1';
+  form.elements.ofertas.checked = recursos.ofertas && params.get('ofertas') === '1';
   const compacto = matchMedia('(max-width: 47.999rem)');
   const ajustar = () => { painel.open = !compacto.matches; };
   compacto.addEventListener('change', ajustar);
@@ -143,7 +144,7 @@ export function iniciarCatalogo() {
     evento.preventDefault();
     form.reset();
     if (link.dataset.categoria) form.elements.categoria.value = link.dataset.categoria;
-    if (link.dataset.filtro) form.elements[link.dataset.filtro].checked = true;
+    if (recursos[link.dataset.filtro]) form.elements[link.dataset.filtro].checked = true;
     renderizar();
     irCatalogo();
   });

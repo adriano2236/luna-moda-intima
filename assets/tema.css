@@ -1,0 +1,20 @@
+/* Gerado por _scripts/gerar.mjs. Edite a configuração JSON. */
+:root {
+  --surface: #f8f3ef;
+  --accent: #e5bfc7;
+  --primary: #803f53;
+  --ink: #30272b;
+  --paper: #ffffff;
+  --border: #dbcbd0;
+  --muted: #66545b;
+  --soft: #f2e6e6;
+  --separator: #c8a9b4;
+  --footerText: #f0dce0;
+  --footerBorder: #7a636c;
+  --inputBorder: #aa929b;
+  --swatchBorder: #8f747f;
+  --disabled: #dfd3d7;
+  --backdrop: #30272bb8;
+  --heading-font: Georgia, 'Times New Roman', serif;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

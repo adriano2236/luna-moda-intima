@@ -1,13 +1,14 @@
-import { categorias, loja } from './config.js';
+import { categorias, demonstracao, loja, recursos, textos } from './config.js';
 import { adicionar, estado } from './comercio.js';
 import { anunciar, cartao, dialogo, estiloCor, favorito, nomeCor, precos } from './componentes.js';
-import { foto, porId, produtos } from './produtos.js';
+import { escapar } from './html.js';
+import { porId, produtos } from './produtos.js';
 
 export function iniciarDetalhe() {
   const raiz = document.getElementById('detalhe');
   const produto = porId.get(new URLSearchParams(location.search).get('id'));
   if (!produto) {
-    raiz.innerHTML = '<div class="empty"><h1>Produto indisponível</h1><p>Escolha outro modelo no catálogo Luna.</p><a class="button primary" href="index.html#catalogo">Voltar ao catálogo</a></div>';
+    raiz.innerHTML = '<div class="empty"><h1>Produto indisponível</h1><p>Escolha outro modelo no catálogo.</p><a class="button primary" href="index.html#catalogo">Voltar ao catálogo</a></div>';
     return;
   }
 
@@ -16,21 +17,21 @@ export function iniciarDetalhe() {
   const legenda = ({ cor, vista }) => `${produto.nome}, ${nomeCor(cor)}${vista ? ', ' + vista : ''}`;
   raiz.innerHTML = `<article class="product-detail">
     <div class="gallery">
-      <figure><button type="button" id="ampliar" data-abrir="ampliacao" aria-label="Ampliar foto"><img id="foto-produto" alt=""><span>Ampliar foto</span></button><figcaption>Fotografia ilustrativa</figcaption></figure>
+      <figure><button type="button" id="ampliar" data-abrir="ampliacao" aria-label="Ampliar foto"><img id="foto-produto" alt=""><span>Ampliar foto</span></button><figcaption>${demonstracao ? 'Fotografia ilustrativa' : 'Fotografia do produto'}</figcaption></figure>
       <div class="thumbnails" role="group" aria-label="Fotografias do produto">${fotos.map((item, indice) => `
-        <button type="button" data-foto="${indice}" aria-pressed="false" aria-label="Ver ${legenda(item)}"><img src="${foto(item.arquivo)}" alt="" loading="lazy"></button>`).join('')}</div>
+        <button type="button" data-foto="${indice}" aria-pressed="false" aria-label="Ver ${escapar(legenda(item))}"><img src="${escapar(item.arquivo)}" alt="" loading="lazy"></button>`).join('')}</div>
     </div>
     <div class="detail-copy">
-      <p class="eyebrow">${categorias[produto.categoria]}</p>
-      <div class="detail-heading"><h1>${produto.nome}</h1>${favorito(produto)}</div>
-      <p class="product-code">Código ${produto.codigo}</p>
-      <p>${produto.descricao}</p>
+      <p class="eyebrow">${escapar(categorias[produto.categoria])}</p>
+      <div class="detail-heading"><h1>${escapar(produto.nome)}</h1>${favorito(produto)}</div>
+      <p class="product-code">Código ${escapar(produto.codigo)}</p>
+      <p>${escapar(produto.descricao)}</p>
       <p class="price detail-price" id="preco-produto"></p>
       <form id="adicionar-form" class="variant-form">
-        <fieldset><legend>Cor <strong id="cor-atual"></strong></legend><div class="color-options">
-          ${produto.variantes.map((item, indice) => `<label class="color-option"><input type="radio" name="cor" value="${item.cor}" ${indice === 0 ? 'checked' : ''}><span class="swatch" style="${estiloCor(item.cor)}" aria-hidden="true"></span><span class="sr-only">${nomeCor(item.cor)}</span></label>`).join('')}
+        <fieldset><legend>${escapar(textos.cor)} <strong id="cor-atual"></strong></legend><div class="color-options">
+          ${produto.variantes.map((item, indice) => `<label class="color-option"><input type="radio" name="cor" value="${item.cor}" ${indice === 0 ? 'checked' : ''}><span class="swatch" style="${estiloCor(item.cor)}" aria-hidden="true"></span><span class="sr-only">${escapar(nomeCor(item.cor))}</span></label>`).join('')}
         </div></fieldset>
-        <div class="size-row"><label>Tamanho<select name="tamanho" required><option value="">Selecione</option>${produto.tamanhos.map(tamanho => `<option>${tamanho}</option>`).join('')}</select></label><button type="button" class="text-button" data-abrir="medidas">Guia de medidas</button></div>
+        <div class="size-row"><label>${escapar(textos.tamanho)}<select name="tamanho" required><option value="">Selecione</option>${produto.tamanhos.map(tamanho => `<option>${escapar(tamanho)}</option>`).join('')}</select></label>${recursos.medidas ? '<button type="button" class="text-button" data-abrir="medidas">Guia de medidas</button>' : ''}</div>
         <label class="quantity-input">Quantidade<input type="number" name="quantidade" min="1" max="${loja.maximoPorVariante}" step="1" value="1" required></label>
         <button class="button primary" type="submit">Adicionar à sacola</button>
         <p id="variante-status" role="status"></p>
@@ -45,7 +46,7 @@ export function iniciarDetalhe() {
 
   function mostrarFoto(indice) {
     const item = fotos[indice];
-    fotoPrincipal.src = foto(item.arquivo);
+    fotoPrincipal.src = item.arquivo;
     fotoPrincipal.alt = legenda(item);
     ampliada.src = fotoPrincipal.src;
     ampliada.alt = fotoPrincipal.alt;
@@ -77,7 +78,7 @@ export function iniciarDetalhe() {
   relacionados.sort((a, b) => Number(b.categoria === produto.categoria) - Number(a.categoria === produto.categoria));
   const listaRelacionados = document.getElementById('lista-relacionados');
   function renderizarPrecos() {
-    document.getElementById('preco-produto').innerHTML = precos(produto) + `<small> · ${estado.modo} demonstrativo</small>`;
+    document.getElementById('preco-produto').innerHTML = precos(produto) + `<small> · ${estado.modo}${demonstracao ? ' demonstrativo' : ''}</small>`;
     const focado = listaRelacionados.contains(document.activeElement) ? document.activeElement.dataset.favorito : null;
     listaRelacionados.innerHTML = relacionados.slice(0, 3).map(cartao).join('');
     if (focado) listaRelacionados.querySelector(`[data-favorito="${focado}"]`)?.focus({ preventScroll: true });
