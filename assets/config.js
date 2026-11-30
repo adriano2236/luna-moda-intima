@@ -6,6 +6,9 @@ export const loja = {
   minimoAtacado: 6,
   maximoPorVariante: 99,
   intervaloCampanha: 7000,
+  frete: 0,
+  prazoEntrega: '5 a 8 dias úteis',
+  diasTroca: 7,
 };
 
 export const categorias = {

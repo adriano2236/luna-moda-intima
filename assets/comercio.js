@@ -104,14 +104,16 @@ export function resumo() {
     return { ...item, produto, unitario, subtotal: unitario * item.quantidade };
   });
   const quantidade = itens.reduce((total, item) => total + item.quantidade, 0);
-  const total = itens.reduce((soma, item) => soma + item.subtotal, 0);
-  return { itens, quantidade, total, faltam: estado.modo === 'atacado' ? Math.max(0, loja.minimoAtacado - quantidade) : 0 };
+  const subtotal = itens.reduce((soma, item) => soma + item.subtotal, 0);
+  const frete = quantidade ? loja.frete : 0;
+  return { itens, quantidade, subtotal, frete, total: subtotal + frete, faltam: estado.modo === 'atacado' ? Math.max(0, loja.minimoAtacado - quantidade) : 0 };
 }
 
 export function mensagemPedido(pedido) {
   return [
     'Pedido demonstrativo ' + loja.nome + ' · ' + estado.modo,
     ...pedido.itens.map(item => `${item.quantidade} × ${item.produto.nome} (${item.produto.codigo}, ${cores[item.cor][0]}, ${item.tamanho}) · ${dinheiro(item.subtotal)}`),
+    'Frete demonstrativo: ' + dinheiro(pedido.frete),
     'Total demonstrativo: ' + dinheiro(pedido.total),
     'Simulação de portfólio.',
   ].join('\n');

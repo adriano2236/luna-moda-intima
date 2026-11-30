@@ -1,6 +1,6 @@
 import { categorias, loja } from './config.js';
 import { adicionar, estado } from './comercio.js';
-import { anunciar, cartao, classeCor, dialogo, favorito, nomeCor, precos } from './componentes.js';
+import { anunciar, cartao, dialogo, estiloCor, favorito, nomeCor, precos } from './componentes.js';
 import { foto, porId, produtos } from './produtos.js';
 
 export function iniciarDetalhe() {
@@ -28,7 +28,7 @@ export function iniciarDetalhe() {
       <p class="price detail-price" id="preco-produto"></p>
       <form id="adicionar-form" class="variant-form">
         <fieldset><legend>Cor <strong id="cor-atual"></strong></legend><div class="color-options">
-          ${produto.variantes.map((item, indice) => `<label class="color-option"><input type="radio" name="cor" value="${item.cor}" ${indice === 0 ? 'checked' : ''}><span class="swatch ${classeCor(item.cor)}" aria-hidden="true"></span><span class="sr-only">${nomeCor(item.cor)}</span></label>`).join('')}
+          ${produto.variantes.map((item, indice) => `<label class="color-option"><input type="radio" name="cor" value="${item.cor}" ${indice === 0 ? 'checked' : ''}><span class="swatch" style="${estiloCor(item.cor)}" aria-hidden="true"></span><span class="sr-only">${nomeCor(item.cor)}</span></label>`).join('')}
         </div></fieldset>
         <div class="size-row"><label>Tamanho<select name="tamanho" required><option value="">Selecione</option>${produto.tamanhos.map(tamanho => `<option>${tamanho}</option>`).join('')}</select></label><button type="button" class="text-button" data-abrir="medidas">Guia de medidas</button></div>
         <label class="quantity-input">Quantidade<input type="number" name="quantidade" min="1" max="${loja.maximoPorVariante}" step="1" value="1" required></label>

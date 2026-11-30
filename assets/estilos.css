@@ -146,7 +146,7 @@ table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .footer-bottom a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .support-float { position: fixed; z-index: 3; right: .75rem; bottom: .75rem; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--branco); border-radius: 2rem; background: var(--vinho); color: var(--branco); font-size: .78rem; font-weight: 700; }
 .support-float:focus-visible { outline: 2px solid var(--grafite); box-shadow: 0 0 0 4px var(--branco); }
-dialog { width: min(calc(100% - 1rem), 40rem); max-height: calc(100% - 1rem); padding: 0; border: 1px solid var(--linha); color: var(--grafite); background: var(--creme); }
+dialog { width: min(calc(100% - 1rem), 40rem); max-height: calc(100% - 1rem); scroll-padding-top: 4.5rem; padding: 0; border: 1px solid var(--linha); color: var(--grafite); background: var(--creme); }
 dialog::backdrop { background: rgb(48 39 43 / 72%); }
 .dialog-head { position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .6rem .85rem; border-bottom: 1px solid var(--linha); background: var(--creme); }
 .dialog-head h2 { font-size: clamp(1.6rem, 4vw, 2.35rem); }
@@ -200,19 +200,6 @@ dialog::backdrop { background: rgb(48 39 43 / 72%); }
 @media (prefers-reduced-motion: no-preference) {
   .button, .icon-button { transition: background-color .18s ease, color .18s ease; }
 }
-
-/* Cores ilustrativas do catálogo */
-.cor-azul { --cor: #587d9a; }
-.cor-fucsia { --cor: #9e295f; }
-.cor-preto { --cor: #30272b; }
-.cor-rosa-escuro { --cor: #a7486d; }
-.cor-vermelho { --cor: #b2243e; }
-.cor-branco { --cor: #ffffff; }
-.cor-marinho { --cor: #253957; }
-.cor-pink { --cor: #c13e78; }
-.cor-bege { --cor: #d2ac87; }
-.cor-roxo { --cor: #603250; }
-.cor-rosa { --cor: #c78390; }
 
 /* Detalhes, variantes e sacola */
 .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; color: var(--muted); font-size: .82rem; }
@@ -281,4 +268,3 @@ dialog::backdrop { background: rgb(48 39 43 / 72%); }
 @media (min-width: 64rem) { .top-float { right: 1.4rem; bottom: 4.3rem; } }
 .edit-products { display: flex; flex-wrap: wrap; gap: 0 .55rem; margin: .4rem 0 0; padding: 0; list-style: none; }
 .edit-products a { color: var(--grafite); font-weight: 500; }
-.footer-inner .wordmark { color: var(--rose); }

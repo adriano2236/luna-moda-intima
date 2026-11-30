@@ -44,7 +44,7 @@ export function iniciarSacola() {
       <section class="order-summary" aria-labelledby="titulo-resumo">
         <h3 id="titulo-resumo">Resumo do pedido</h3>
         <dl><div><dt>Modalidade</dt><dd>${estado.modo}</dd></div><div><dt>Quantidade</dt><dd>${pedido.quantidade} ${plural(pedido.quantidade)}</dd></div>
-        <div><dt>Frete demonstrativo</dt><dd>${dinheiro(0)}</dd></div><div class="order-total"><dt>Total</dt><dd>${dinheiro(pedido.total)}</dd></div></dl>
+        <div><dt>Subtotal</dt><dd>${dinheiro(pedido.subtotal)}</dd></div><div><dt>Frete demonstrativo</dt><dd>${dinheiro(pedido.frete)}</dd></div><div class="order-total"><dt>Total</dt><dd>${dinheiro(pedido.total)}</dd></div></dl>
         ${minimo}
         <button class="button primary" id="finalizar" type="button" ${pedido.faltam ? 'disabled' : ''}>Simular finalização</button>
       </section>

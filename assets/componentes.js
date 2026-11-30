@@ -16,7 +16,7 @@ export function icone(nome) {
 }
 
 export const linkProduto = id => 'produto.html?id=' + encodeURIComponent(id);
-export const classeCor = cor => 'cor-' + cor;
+export const estiloCor = cor => '--cor:' + cores[cor][1];
 export const nomeCor = cor => cores[cor][0];
 
 export function favorito(produto) {
@@ -43,7 +43,7 @@ export function cartao(produto) {
     <div class="card-copy">
       <h3><a href="${link}">${produto.nome}</a></h3>
       <p class="swatches"><span class="sr-only">Cores </span>${produto.variantes.map(({ cor }) =>
-        `<span class="swatch ${classeCor(cor)}" title="${nomeCor(cor)}"><span class="sr-only">${nomeCor(cor)} </span></span>`).join('')}</p>
+        `<span class="swatch" style="${estiloCor(cor)}" title="${nomeCor(cor)}"><span class="sr-only">${nomeCor(cor)} </span></span>`).join('')}</p>
       <p class="price">${precos(produto)}</p>
       <a class="detail-link" href="${link}" aria-label="Ver detalhes de ${produto.nome}">Ver detalhes <span aria-hidden="true">›</span></a>
     </div>
