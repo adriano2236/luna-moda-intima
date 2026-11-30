@@ -44,6 +44,10 @@ function validar(dados) {
     assert(url.pathname.endsWith('/') && !url.search && !url.hash, 'seo.url precisa terminar em /');
   }
   assert(seo.imagem === null || imagem(seo.imagem), 'Imagem social inválida');
+  if (seo.dimensoesImagem !== undefined) {
+    assert(seo.imagem && Array.isArray(seo.dimensoesImagem) && seo.dimensoesImagem.length === 2 &&
+      seo.dimensoesImagem.every(valor => inteiro(valor) && valor > 0), 'Dimensões da imagem social inválidas');
+  }
   for (const flag of flags) assert(typeof recursos[flag] === 'boolean', 'Flag inválida em recursos.' + flag);
   assert(contatos.whatsapp === null || /^[1-9]\d{7,14}$/.test(contatos.whatsapp), 'WhatsApp precisa de DDI e número, somente dígitos');
   for (const rede of contatos.redes) {
@@ -62,6 +66,10 @@ function validar(dados) {
     assert(['', 'ofertas', 'lancamentos'].includes(campanha.filtro) && imagem(campanha.imagem), 'Campanha inválida');
     for (const campo of ['linha','titulo','texto','alt','acao','legenda']) assert(texto(campanha[campo]), 'Campanha precisa de ' + campo);
     imagens.add(campanha.imagem);
+    if (campanha.imagemCompacta !== undefined) {
+      assert(imagem(campanha.imagemCompacta), 'Imagem compacta da campanha inválida');
+      imagens.add(campanha.imagemCompacta);
+    }
   }
   if (recursos.medidas) {
     assert(texto(medidas.titulo) && texto(medidas.descricao) && medidas.colunas.length && medidas.colunas.every(texto), 'Guia de medidas inválido');
@@ -85,6 +93,10 @@ function validar(dados) {
     for (const item of [...produto.variantes, ...produto.extras || []]) {
       assert(variantes.has(item.cor) && Object.hasOwn(cores, item.cor) && imagem(item.arquivo), 'Foto/variante inválida: ' + produto.id);
       imagens.add(item.arquivo);
+      if (item.miniatura !== undefined) {
+        assert(imagem(item.miniatura), 'Miniatura inválida: ' + produto.id);
+        imagens.add(item.miniatura);
+      }
     }
   }
   return imagens;
@@ -95,6 +107,10 @@ function gerarHtml(modelo, dados, pagina) {
   const inicio = pagina === 'index.html';
   const titulo = inicio ? seo.titulo : 'Produto | ' + loja.nome;
   const meta = (tipo, chave, valor) => `<meta ${tipo}="${chave}" content="${escapar(valor)}">`;
+  const imagemSocial = seo.imagem && (seo.url ? new URL(seo.imagem, seo.url).href : seo.imagem);
+  const campanha = inicio && recursos.campanhas && campanhas[0];
+  const preload = (caminho, media = '') =>
+    `<link rel="preload" as="image" href="${escapar(caminho)}"${media ? ` media="${media}"` : ''} fetchpriority="high">`;
   const metadados = [
     '<title>' + escapar(titulo) + '</title>',
     meta('name', 'description', seo.descricao),
@@ -103,9 +119,18 @@ function gerarHtml(modelo, dados, pagina) {
     meta('property', 'og:type', 'website'),
     meta('property', 'og:locale', seo.locale),
     inicio && seo.url && meta('property', 'og:url', seo.url),
-    seo.imagem && meta('property', 'og:image', seo.url ? new URL(seo.imagem, seo.url).href : seo.imagem),
+    inicio && seo.url && `<link rel="canonical" href="${escapar(seo.url)}">`,
+    imagemSocial && meta('property', 'og:image', imagemSocial),
     seo.imagem && meta('property', 'og:image:alt', seo.altImagem),
-    seo.imagem && meta('name', 'twitter:card', 'summary_large_image'),
+    seo.dimensoesImagem && meta('property', 'og:image:width', seo.dimensoesImagem[0]),
+    seo.dimensoesImagem && meta('property', 'og:image:height', seo.dimensoesImagem[1]),
+    meta('name', 'twitter:card', imagemSocial ? 'summary_large_image' : 'summary'),
+    meta('name', 'twitter:title', inicio ? seo.tituloSocial : titulo),
+    meta('name', 'twitter:description', seo.descricaoSocial),
+    imagemSocial && meta('name', 'twitter:image', imagemSocial),
+    imagemSocial && meta('name', 'twitter:image:alt', seo.altImagem),
+    campanha && preload(campanha.imagem, campanha.imagemCompacta ? '(width > 560px)' : ''),
+    campanha?.imagemCompacta && preload(campanha.imagemCompacta, '(max-width: 560px)'),
     meta('name', 'theme-color', dados.tema.surface),
   ].filter(Boolean).join('\n  ');
   const ocultar = ativo => ativo ? '' : 'hidden ';

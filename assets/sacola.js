@@ -8,10 +8,10 @@ const identificador = item => [item.id, item.cor, item.tamanho].join('/');
 
 function linha(item, indice) {
   const { produto, cor, quantidade, subtotal, tamanho, unitario } = item;
-  const { arquivo } = produto.variantes.find(variante => variante.cor === cor);
+  const { arquivo, miniatura } = produto.variantes.find(variante => variante.cor === cor);
   const rotulo = `${produto.nome}, ${nomeCor(cor)}, ${tamanho}`;
   return `<li class="cart-item" data-item="${indice}">
-    <img src="${escapar(arquivo)}" alt="">
+    <img src="${escapar(miniatura || arquivo)}" alt="" decoding="async">
     <div class="cart-copy"><h3><a href="${linkProduto(produto.id)}">${escapar(produto.nome)}</a></h3><p>${escapar(nomeCor(cor))} · ${escapar(tamanho)} · ${escapar(produto.codigo)}</p><p>${dinheiro(unitario)} por peça</p></div>
     <div class="cart-controls"><div class="stepper" role="group" aria-label="Quantidade de ${escapar(rotulo)}">
       <button type="button" data-acao="menos" aria-label="Diminuir quantidade de ${escapar(rotulo)}" ${quantidade === 1 ? 'disabled' : ''}>−</button>

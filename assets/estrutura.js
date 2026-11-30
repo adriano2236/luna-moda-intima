@@ -56,7 +56,7 @@ export function iniciarEstrutura() {
     <div class="container footer-bottom"><span>© ${escapar(loja.nome)}</span><a href="#inicio" id="voltar-topo">Voltar ao topo ↑</a></div>
   </footer>
   <button type="button" class="top-float" id="topo-flutuante" aria-label="Voltar ao topo" hidden>↑</button>
-  <button type="button" class="support-float" ${recursos.atendimento ? '' : 'hidden'} data-abrir="atendimento">${icone('conversa')} <span>Atendimento</span></button>
+  <button type="button" class="support-float" ${recursos.atendimento ? '' : 'hidden'} data-abrir="atendimento" aria-label="Atendimento">${icone('conversa')} <span>Atendimento</span></button>
   <p class="sr-only" id="aviso-loja" role="status"></p>
   ${clienteDemo ? dialogo('cliente', 'Área de cliente', `<div class="dialog-body"><p>Você está navegando como visitante demonstrativo. Esta área simula as opções de uma conta, sem cadastro ou autenticação.</p><dl><dt>Perfil</dt><dd>${escapar(textos.visitante)}</dd><dt>Pedidos</dt><dd>Nenhuma compra real disponível.</dd></dl>${recursos.atacado ? `<p>Na modalidade de revenda, o pedido simulado exige pelo menos ${loja.minimoAtacado} peças.</p>` : ''}</div>`) : ''}
   ${dialogo('favoritos', 'Meus favoritos', '<div class="dialog-body" id="lista-favoritos"></div>')}
@@ -79,6 +79,13 @@ export function iniciarEstrutura() {
   </table></div>`) : ''}
   ${dialogo('entrega', 'Entrega e troca', `<div class="dialog-body"><p>${demonstracao ? 'Na demonstração, o frete é de' : 'O frete estimado é de'} ${dinheiro(loja.frete)}.
     Prazo ${demonstracao ? 'fictício ' : 'estimado '}de entrega: ${escapar(loja.prazoEntrega)}. Prazo para solicitar troca: até ${loja.diasTroca} dias após o recebimento.</p></div>`)}`;
+
+  const cabecalho = document.getElementById('cabecalho');
+  const atualizarAltura = () => {
+    document.documentElement.style.setProperty('--header-offset', (cabecalho.offsetHeight + 12) + 'px');
+  };
+  atualizarAltura();
+  new ResizeObserver(atualizarAltura).observe(cabecalho);
 
   const menu = document.getElementById('menu-loja');
   const compacto = matchMedia('(max-width: 47.999rem)');

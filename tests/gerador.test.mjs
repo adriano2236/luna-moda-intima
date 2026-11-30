@@ -23,6 +23,12 @@ test('gera Luna e Vereda com a mesma lógica e somente os recursos de cada ident
     for (const arquivo of ['index.html','produto.html','assets/tema.css','assets/dados-loja.js']) {
       assert.equal(await ler(join(luna, arquivo)), await ler(arquivo));
     }
+    const inicioLuna = await ler(join(luna, 'index.html'));
+    assert.match(inicioLuna, /rel="canonical" href="https:\/\/adriano2236.github.io\/luna-moda-intima\/"/);
+    assert.match(inicioLuna, /property="og:image:width" content="1200"/);
+    assert.match(inicioLuna, /name="twitter:image:alt"/);
+    assert.match(inicioLuna, /rel="preload" as="image" href="assets\/capa-480.webp"/);
+    assert.doesNotMatch(await ler(join(luna, 'produto.html')), /rel="canonical"/);
     assert.match(await ler(join(luna, 'assets/dados-loja.js')), /"perfil": "demo"/);
     assert.match(await ler(join(vereda, 'assets/dados-loja.js')), /"perfil": "comercial"/);
     assert.match(await ler(join(vereda, 'index.html')), /Vereda Botânica/);

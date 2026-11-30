@@ -4,6 +4,7 @@ A Luna é a loja fictícia de portfólio que acompanha esta base de e-commerce e
 
 - [Luna no GitHub Pages](https://adriano2236.github.io/luna-moda-intima/)
 - [Guia para criar e publicar uma loja](docs/guia-nova-loja.md)
+- [Apresentação para portfólio](docs/portfolio.md)
 - [Inventário das fotos originais](docs/inventario-imagens.md)
 
 ## Executar a Luna

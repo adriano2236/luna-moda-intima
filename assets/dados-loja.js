@@ -44,7 +44,11 @@ export const dados = {
     "url": "https://adriano2236.github.io/luna-moda-intima/",
     "imagem": "assets/compartilhamento.jpg",
     "altImagem": "Conjunto rosé da coleção Luna",
-    "locale": "pt_BR"
+    "locale": "pt_BR",
+    "dimensoesImagem": [
+      1200,
+      630
+    ]
   },
   "textos": {
     "sobreTitulo": "Sobre a Luna",
@@ -188,7 +192,8 @@ export const dados = {
       "alt": "Conjunto rosé da coleção Luna",
       "acao": "Explorar coleção",
       "filtro": "",
-      "legenda": "Campanha demonstrativa"
+      "legenda": "Campanha demonstrativa",
+      "imagemCompacta": "assets/capa-480.webp"
     },
     {
       "linha": "Novidades",
@@ -229,30 +234,36 @@ export const dados = {
       "variantes": [
         {
           "cor": "azul",
-          "arquivo": "assets/catalogo/1-azul.webp"
+          "arquivo": "assets/catalogo/1-azul.webp",
+          "miniatura": "assets/catalogo/miniaturas/1-azul.webp"
         },
         {
           "cor": "fucsia",
-          "arquivo": "assets/catalogo/1-fucsia.webp"
+          "arquivo": "assets/catalogo/1-fucsia.webp",
+          "miniatura": "assets/catalogo/miniaturas/1-fucsia.webp"
         },
         {
           "cor": "preto",
-          "arquivo": "assets/catalogo/1-preto.webp"
+          "arquivo": "assets/catalogo/1-preto.webp",
+          "miniatura": "assets/catalogo/miniaturas/1-preto.webp"
         },
         {
           "cor": "rosa-escuro",
-          "arquivo": "assets/catalogo/1-rosa-escuro.webp"
+          "arquivo": "assets/catalogo/1-rosa-escuro.webp",
+          "miniatura": "assets/catalogo/miniaturas/1-rosa-escuro.webp"
         },
         {
           "cor": "vermelho",
-          "arquivo": "assets/catalogo/1-vermelho.webp"
+          "arquivo": "assets/catalogo/1-vermelho.webp",
+          "miniatura": "assets/catalogo/miniaturas/1-vermelho.webp"
         }
       ],
       "extras": [
         {
           "cor": "azul",
           "arquivo": "assets/catalogo/1.webp",
-          "vista": "vista de costas"
+          "vista": "vista de costas",
+          "miniatura": "assets/catalogo/miniaturas/1.webp"
         }
       ]
     },
@@ -274,23 +285,28 @@ export const dados = {
       "variantes": [
         {
           "cor": "branco",
-          "arquivo": "assets/catalogo/2-branco.webp"
+          "arquivo": "assets/catalogo/2-branco.webp",
+          "miniatura": "assets/catalogo/miniaturas/2-branco.webp"
         },
         {
           "cor": "marinho",
-          "arquivo": "assets/catalogo/2-marinho.webp"
+          "arquivo": "assets/catalogo/2-marinho.webp",
+          "miniatura": "assets/catalogo/miniaturas/2-marinho.webp"
         },
         {
           "cor": "pink",
-          "arquivo": "assets/catalogo/2-pink.webp"
+          "arquivo": "assets/catalogo/2-pink.webp",
+          "miniatura": "assets/catalogo/miniaturas/2-pink.webp"
         },
         {
           "cor": "rosa-escuro",
-          "arquivo": "assets/catalogo/2-rosa-escuro.webp"
+          "arquivo": "assets/catalogo/2-rosa-escuro.webp",
+          "miniatura": "assets/catalogo/miniaturas/2-rosa-escuro.webp"
         },
         {
           "cor": "vermelho",
-          "arquivo": "assets/catalogo/2-vermelho.webp"
+          "arquivo": "assets/catalogo/2-vermelho.webp",
+          "miniatura": "assets/catalogo/miniaturas/2-vermelho.webp"
         }
       ]
     },
@@ -311,15 +327,18 @@ export const dados = {
       "variantes": [
         {
           "cor": "roxo",
-          "arquivo": "assets/catalogo/3-roxo.webp"
+          "arquivo": "assets/catalogo/3-roxo.webp",
+          "miniatura": "assets/catalogo/miniaturas/3-roxo.webp"
         },
         {
           "cor": "bege",
-          "arquivo": "assets/catalogo/3-bege.webp"
+          "arquivo": "assets/catalogo/3-bege.webp",
+          "miniatura": "assets/catalogo/miniaturas/3-bege.webp"
         },
         {
           "cor": "vermelho",
-          "arquivo": "assets/catalogo/3-vermelho.webp"
+          "arquivo": "assets/catalogo/3-vermelho.webp",
+          "miniatura": "assets/catalogo/miniaturas/3-vermelho.webp"
         }
       ]
     },
@@ -340,23 +359,28 @@ export const dados = {
       "variantes": [
         {
           "cor": "rosa",
-          "arquivo": "assets/catalogo/4-rosa.webp"
+          "arquivo": "assets/catalogo/4-rosa.webp",
+          "miniatura": "assets/catalogo/miniaturas/4-rosa.webp"
         },
         {
           "cor": "branco",
-          "arquivo": "assets/catalogo/4-branco.webp"
+          "arquivo": "assets/catalogo/4-branco.webp",
+          "miniatura": "assets/catalogo/miniaturas/4-branco.webp"
         },
         {
           "cor": "marinho",
-          "arquivo": "assets/catalogo/4-marinho.webp"
+          "arquivo": "assets/catalogo/4-marinho.webp",
+          "miniatura": "assets/catalogo/miniaturas/4-marinho.webp"
         },
         {
           "cor": "preto",
-          "arquivo": "assets/catalogo/4-preto.webp"
+          "arquivo": "assets/catalogo/4-preto.webp",
+          "miniatura": "assets/catalogo/miniaturas/4-preto.webp"
         },
         {
           "cor": "rosa-escuro",
-          "arquivo": "assets/catalogo/4-rosa-escuro.webp"
+          "arquivo": "assets/catalogo/4-rosa-escuro.webp",
+          "miniatura": "assets/catalogo/miniaturas/4-rosa-escuro.webp"
         }
       ]
     },
@@ -375,7 +399,8 @@ export const dados = {
       "variantes": [
         {
           "cor": "preto",
-          "arquivo": "assets/catalogo/5.webp"
+          "arquivo": "assets/catalogo/5.webp",
+          "miniatura": "assets/catalogo/miniaturas/5.webp"
         }
       ]
     }

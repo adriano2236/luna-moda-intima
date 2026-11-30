@@ -260,3 +260,17 @@ dialog::backdrop { background: var(--backdrop); }
 .wordmark img { max-width: 8rem; max-height: 2.75rem; object-fit: contain; }
 .social-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .social-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Acabamento da vitrine e da página de produto */
+.hero-photo picture { display: block; height: 100%; }
+.card-visual picture { display: block; }
+.breadcrumbs [aria-current]::before { content: '/'; margin-inline-end: .5rem; }
+.breadcrumbs [aria-current] { color: var(--ink); }
+.product-detail .variant-form > .primary { min-width: min(100%, 13rem); }
+.item-subtotal, .order-total dd, .basket-button strong { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 30rem) {
+  .support-float { justify-content: center; width: 2.75rem; padding: 0; }
+  .support-float span { display: none; }
+  .gallery figure button img { height: clamp(15rem, 91vw, 25rem); }
+}

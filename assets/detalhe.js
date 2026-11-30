@@ -13,13 +13,17 @@ export function iniciarDetalhe() {
   }
 
   document.title = produto.nome + ' | ' + loja.nome;
+  document.querySelector('meta[name="description"]').content = produto.descricao;
+  const atual = document.getElementById('produto-atual');
+  atual.hidden = false;
+  atual.textContent = produto.nome;
   const fotos = [...produto.variantes, ...(produto.extras || [])];
   const legenda = ({ cor, vista }) => `${produto.nome}, ${nomeCor(cor)}${vista ? ', ' + vista : ''}`;
   raiz.innerHTML = `<article class="product-detail">
     <div class="gallery">
-      <figure><button type="button" id="ampliar" data-abrir="ampliacao" aria-label="Ampliar foto"><img id="foto-produto" alt=""><span>Ampliar foto</span></button><figcaption>${demonstracao ? 'Fotografia ilustrativa' : 'Fotografia do produto'}</figcaption></figure>
+      <figure><button type="button" id="ampliar" data-abrir="ampliacao" aria-label="Ampliar foto"><img id="foto-produto" alt="" fetchpriority="high"><span>Ampliar foto</span></button><figcaption>${demonstracao ? 'Fotografia ilustrativa' : 'Fotografia do produto'}</figcaption></figure>
       <div class="thumbnails" role="group" aria-label="Fotografias do produto">${fotos.map((item, indice) => `
-        <button type="button" data-foto="${indice}" aria-pressed="false" aria-label="Ver ${escapar(legenda(item))}"><img src="${escapar(item.arquivo)}" alt="" loading="lazy"></button>`).join('')}</div>
+        <button type="button" data-foto="${indice}" aria-pressed="false" aria-label="Ver ${escapar(legenda(item))}"><img src="${escapar(item.miniatura || item.arquivo)}" alt="" loading="lazy" decoding="async"></button>`).join('')}</div>
     </div>
     <div class="detail-copy">
       <p class="eyebrow">${escapar(categorias[produto.categoria])}</p>
@@ -48,14 +52,17 @@ export function iniciarDetalhe() {
     const item = fotos[indice];
     fotoPrincipal.src = item.arquivo;
     fotoPrincipal.alt = legenda(item);
-    ampliada.src = fotoPrincipal.src;
-    ampliada.alt = fotoPrincipal.alt;
+
     form.elements.cor.value = item.cor;
     document.getElementById('cor-atual').textContent = nomeCor(item.cor);
     for (const botao of raiz.querySelectorAll('[data-foto]')) {
       botao.setAttribute('aria-pressed', String(Number(botao.dataset.foto) === indice));
     }
   }
+  document.getElementById('ampliar').addEventListener('click', () => {
+    ampliada.src = fotoPrincipal.src;
+    ampliada.alt = fotoPrincipal.alt;
+  });
   raiz.querySelector('.thumbnails').addEventListener('click', evento => {
     const botao = evento.target.closest('[data-foto]');
     if (botao) mostrarFoto(Number(botao.dataset.foto));
@@ -84,7 +91,7 @@ export function iniciarDetalhe() {
     if (focado) listaRelacionados.querySelector(`[data-favorito="${focado}"]`)?.focus({ preventScroll: true });
   }
   document.addEventListener('loja:atualizada', renderizarPrecos);
-  document.getElementById('relacionados').hidden = false;
+  document.getElementById('relacionados').hidden = !relacionados.length;
   mostrarFoto(0);
   renderizarPrecos();
 }

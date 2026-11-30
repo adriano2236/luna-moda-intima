@@ -19,7 +19,7 @@ function iniciarCampanhas() {
   function mostrar() {
     const c = campanhas[atual];
     slide.innerHTML = `<div class="hero-copy"><p class="eyebrow">${escapar(c.linha)}</p><h2>${escapar(c.titulo)}</h2><p>${escapar(c.texto)}</p><a class="button primary" href="#catalogo" data-filtro="${recursos[c.filtro] ? c.filtro : ''}">${escapar(c.acao)} <span aria-hidden="true">›</span></a></div>
-      <figure class="hero-photo"><img src="${escapar(c.imagem)}" alt="${escapar(c.alt)}" fetchpriority="${atual === 0 ? 'high' : 'auto'}"><figcaption>${escapar(c.legenda)}</figcaption></figure>`;
+      <figure class="hero-photo"><picture>${c.imagemCompacta ? `<source media="(max-width: 560px)" srcset="${escapar(c.imagemCompacta)}">` : ''}<img src="${escapar(c.imagem)}" alt="${escapar(c.alt)}" fetchpriority="${atual === 0 ? 'high' : 'auto'}"></picture><figcaption>${escapar(c.legenda)}</figcaption></figure>`;
     posicao.textContent = `${atual + 1} / ${campanhas.length}`;
     pausa.textContent = pausado ? 'Reproduzir' : 'Pausar';
   }

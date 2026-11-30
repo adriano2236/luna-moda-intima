@@ -37,7 +37,7 @@ export function cartao(produto) {
   const selo = recursos.lancamentos && produto.lancamento ? 'Lançamento' : recursos.ofertas && produto.anterior ? 'Oferta' : '';
   return `<li class="product-card">
     <div class="card-visual">
-      <a href="${link}" tabindex="-1" aria-hidden="true"><img src="${escapar(principal.arquivo)}" alt="" loading="lazy" decoding="async"></a>
+      <a href="${link}" tabindex="-1" aria-hidden="true"><picture>${principal.miniatura ? `<source media="(max-width: 480px)" srcset="${escapar(principal.miniatura)}">` : ''}<img src="${escapar(principal.arquivo)}" alt="" loading="lazy" decoding="async"></picture></a>
       ${selo ? `<span class="badge">${selo}</span>` : ''}
       ${favorito(produto)}
     </div>
