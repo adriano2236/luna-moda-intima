@@ -21,8 +21,6 @@ const catalogo = document.getElementById("catalogo");
 produtos.forEach(produto => {
   catalogo.innerHTML += `
     <div class="card-produto">
-      <img src="imagens/calcinha-${produto.id}-branco.jpg">
-
       <h3>${produto.nome}</h3>
 
       <p class="descricao">${produto.descricao}</p>
