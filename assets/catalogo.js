@@ -1,6 +1,6 @@
 import { campanhas, categorias, cores, loja } from './config.js';
 import { dinheiro, estado, filtrar } from './comercio.js';
-import { cartao } from './componentes.js';
+import { cartao, linkProduto } from './componentes.js';
 import { foto, produtos } from './produtos.js';
 
 function iniciarCampanhas() {
@@ -9,7 +9,7 @@ function iniciarCampanhas() {
   let atual = 0;
   let pausado = movimentoReduzido.matches;
   let timer;
-  secao.innerHTML = '<div id="campanha-slide"></div><div class="campaign-controls" aria-label="Controles do banner"><button type="button" data-passo="-1" aria-label="Campanha anterior">‹</button><span id="campanha-posicao"></span><button type="button" data-passo="1" aria-label="Próxima campanha">›</button><button type="button" id="pausar-campanha"></button></div>';
+  secao.innerHTML = '<div id="campanha-slide"></div><div class="campaign-controls" role="group" aria-label="Controles do banner"><button type="button" data-passo="-1" aria-label="Campanha anterior">‹</button><span id="campanha-posicao"></span><button type="button" data-passo="1" aria-label="Próxima campanha">›</button><button type="button" id="pausar-campanha"></button></div>';
   const slide = document.getElementById('campanha-slide');
   const posicao = document.getElementById('campanha-posicao');
   const pausa = document.getElementById('pausar-campanha');
@@ -63,6 +63,14 @@ export function iniciarCatalogo() {
     return `<a href="?categoria=${id}#catalogo" data-categoria="${id}"><img src="${foto(arquivo)}" alt="" loading="lazy" decoding="async"><span>${nome} <span aria-hidden="true">›</span></span></a>`;
   }).join('');
 
+  for (const [id, selecionados] of Object.entries({
+    lancamentos: produtos.filter(produto => produto.lancamento),
+    ofertas: produtos.filter(produto => produto.anterior),
+  })) {
+    document.getElementById('selecao-' + id).innerHTML = selecionados.map(produto =>
+      `<li><a href="${linkProduto(produto.id)}">${produto.nome}</a></li>`).join('');
+  }
+
   const form = document.getElementById('filtros');
   const busca = document.getElementById('busca');
   const lista = document.getElementById('produtos');
@@ -88,9 +96,9 @@ export function iniciarCatalogo() {
   ajustar();
 
   function renderizar() {
-    const { categoria, tamanho, cor, ordem, ofertas, lancamentos } = form.elements;
+    const { categoria, tamanho, cor, ordem, ofertas, lancamentos, minimo } = form.elements;
     const resultado = filtrar({ busca: busca.value, categoria: categoria.value, tamanho: tamanho.value,
-      cor: cor.value, ordem: ordem.value, maximo: Number(preco.value), ofertas: ofertas.checked,
+      cor: cor.value, ordem: ordem.value, minimo: Math.max(0, minimo.valueAsNumber || 0) * 100, maximo: Number(preco.value), ofertas: ofertas.checked,
       lancamentos: lancamentos.checked }, estado.modo);
     document.getElementById('preco-valor').value = dinheiro(Number(preco.value));
     preco.setAttribute('aria-valuetext', dinheiro(Number(preco.value)));
@@ -108,7 +116,20 @@ export function iniciarCatalogo() {
   }
   form.addEventListener('input', renderizar);
   form.addEventListener('submit', evento => evento.preventDefault());
-  form.addEventListener('reset', () => { busca.value = ''; queueMicrotask(renderizar); });
+  form.addEventListener('reset', evento => {
+    evento.preventDefault();
+    busca.value = '';
+    form.elements.categoria.value = '';
+    form.elements.tamanho.value = '';
+    form.elements.cor.value = '';
+    form.elements.ordem.value = '';
+    form.elements.minimo.value = '0';
+    form.elements.ofertas.checked = false;
+    form.elements.lancamentos.checked = false;
+    preco.value = preco.defaultValue;
+    history.replaceState(null, '', location.pathname + location.hash);
+    renderizar();
+  });
   document.getElementById('limpar-vazio').addEventListener('click', () => { form.reset(); irCatalogo(); });
   document.getElementById('busca-loja').addEventListener('submit', evento => {
     evento.preventDefault();

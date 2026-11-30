@@ -11,7 +11,7 @@ export function iniciarEstrutura() {
     <p class="demo-strip">Loja fictícia para portfólio <span>·</span> Preços e condições demonstrativos</p>
     <div class="container header-main">
       <a class="wordmark" href="index.html" aria-label="Luna Moda Íntima, início"><span>LUNA</span><small>Moda íntima</small></a>
-      <form class="search" id="busca-loja" action="index.html" method="get" role="search">
+      <form class="search" id="busca-loja" action="index.html#catalogo" method="get" role="search">
         <label class="sr-only" for="busca">Pesquisar produtos</label>
         <input id="busca" name="busca" type="search" placeholder="Busque por nome, descrição ou código">
         <button class="icon-button" type="submit" aria-label="Pesquisar">${icone('busca')}</button>
@@ -36,7 +36,7 @@ export function iniciarEstrutura() {
   </header>`;
   document.getElementById('rodape').innerHTML = `<footer class="site-footer">
     <div class="container footer-inner">
-      <div><a class="wordmark" href="index.html" aria-label="Luna Moda Íntima, início"><span>LUNA</span><small>Moda íntima</small></a><p>Uma loja fictícia de moda íntima desenvolvida para portfólio.</p></div>
+      <div><p class="wordmark"><span>LUNA</span><small>Moda íntima</small></p><p>Uma loja fictícia de moda íntima desenvolvida para portfólio.</p></div>
       <nav aria-label="Informações da loja"><h2>Informações</h2>
         <button type="button" data-abrir="institucional">Sobre a Luna</button><button type="button" data-abrir="faq">Perguntas frequentes</button>
         <button type="button" data-abrir="medidas">Guia de medidas</button><button type="button" data-abrir="entrega">Entrega e troca</button>
@@ -45,6 +45,7 @@ export function iniciarEstrutura() {
     </div>
     <div class="container footer-bottom"><span>© Luna Moda Íntima</span><a href="#inicio" id="voltar-topo">Voltar ao topo ↑</a></div>
   </footer>
+  <button type="button" class="top-float" id="topo-flutuante" aria-label="Voltar ao topo" hidden>↑</button>
   <button type="button" class="support-float" data-abrir="atendimento">${icone('conversa')} <span>Atendimento</span></button>
   <p class="sr-only" id="aviso-loja" role="status"></p>
   ${dialogo('cliente', 'Área de cliente', `<div class="dialog-body"><p>Você está navegando como visitante demonstrativo. Esta área simula as opções de uma conta, sem cadastro ou autenticação.</p><dl><dt>Perfil</dt><dd>Visitante Luna</dd><dt>Pedidos</dt><dd>Nenhuma compra real disponível.</dd></dl><p>Na modalidade de revenda, o pedido simulado exige pelo menos ${loja.minimoAtacado} peças.</p></div>`)}
@@ -63,6 +64,11 @@ export function iniciarEstrutura() {
   ajustar();
   menu.addEventListener('click', evento => {
     if (compacto.matches && evento.target.closest('a')) menu.open = false;
+  });
+  menu.addEventListener('keydown', evento => {
+    if (evento.key !== 'Escape' || !compacto.matches || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
   });
 
   document.addEventListener('click', evento => {
@@ -90,9 +96,19 @@ export function iniciarEstrutura() {
     evento.target.reset();
     document.getElementById('newsletter-status').textContent = 'Inscrição demonstrativa concluída. O endereço foi descartado.';
   });
-  document.getElementById('voltar-topo').addEventListener('click', () => {
+  const topo = document.getElementById('topo-flutuante');
+  function voltarAoTopo() {
     document.querySelector('.site-header .wordmark').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('voltar-topo').addEventListener('click', evento => {
+    evento.preventDefault();
+    voltarAoTopo();
   });
+  topo.addEventListener('click', voltarAoTopo);
+  function atualizarTopo() { topo.hidden = window.scrollY < window.innerHeight; }
+  window.addEventListener('scroll', atualizarTopo, { passive: true });
+  atualizarTopo();
 
   function sincronizar() {
     const pedido = resumo();

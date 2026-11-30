@@ -13,10 +13,9 @@ export function filtrar(filtros, modo) {
       (!filtros.categoria || produto.categoria === filtros.categoria) &&
       (!filtros.tamanho || produto.tamanhos.includes(filtros.tamanho)) &&
       (!filtros.cor || produto.variantes.some(variante => variante.cor === filtros.cor)) &&
-      produto[modo] <= filtros.maximo &&
+      produto[modo] >= filtros.minimo && produto[modo] <= filtros.maximo &&
       (!filtros.ofertas || produto.anterior) &&
-      (!filtros.lancamentos || produto.lancamento) &&
-      (!filtros.favoritos || filtros.favoritos.includes(produto.id));
+      (!filtros.lancamentos || produto.lancamento);
   });
   if (filtros.ordem === 'menor') resultado.sort((a, b) => a[modo] - b[modo]);
   if (filtros.ordem === 'maior') resultado.sort((a, b) => b[modo] - a[modo]);

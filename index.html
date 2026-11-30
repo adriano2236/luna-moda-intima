@@ -36,8 +36,8 @@
     </section>
     <section class="edits" aria-label="Lançamentos e ofertas">
       <div class="container edits-inner">
-        <article><p class="eyebrow">Novidades</p><h2>Lançamentos</h2><a href="#catalogo" data-filtro="lancamentos">Ver lançamentos <span aria-hidden="true">→</span></a></article>
-        <article><p class="eyebrow">Seleção Luna</p><h2>Ofertas</h2><a href="#catalogo" data-filtro="ofertas">Ver ofertas <span aria-hidden="true">→</span></a></article>
+        <article><p class="eyebrow">Novidades</p><h2>Lançamentos</h2><ul class="edit-products" id="selecao-lancamentos"></ul><a href="#catalogo" data-filtro="lancamentos">Ver lançamentos</a></article>
+        <article><p class="eyebrow">Seleção Luna</p><h2>Ofertas</h2><ul class="edit-products" id="selecao-ofertas"></ul><a href="#catalogo" data-filtro="ofertas">Ver ofertas</a></article>
       </div>
     </section>
     <section class="container section-space" id="catalogo" aria-labelledby="titulo-catalogo">
@@ -52,6 +52,7 @@
             <label>Categoria<select name="categoria"><option value="">Todas</option></select></label>
             <label>Tamanho<select name="tamanho"><option value="">Todos</option></select></label>
             <label>Cor<select name="cor"><option value="">Todas</option></select></label>
+            <label>Preço mínimo em reais<input name="minimo" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
             <label>Preço até <output id="preco-valor" for="preco"></output><input id="preco" name="maximo" type="range" min="0" max="20000" value="20000" step="100"></label>
             <label>Ordenar por<select name="ordem"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
             <label class="check"><input name="ofertas" type="checkbox"> Somente ofertas</label>
