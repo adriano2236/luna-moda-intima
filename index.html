@@ -3,16 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LUNA Moda Íntima | Catálogo de calcinhas</title>
-  <meta name="description" content="Conheça o catálogo Luna Moda Íntima e explore os modelos Calcinha Renda Premium, Calcinha Conforto e Calcinha Luxo.">
+  <title>LUNA Moda Íntima | Loja demonstrativa</title>
+  <meta name="description" content="Explore coleções, variantes e uma experiência de compra simulada na Luna Moda Íntima, projeto fictício de portfólio.">
+  <meta property="og:title" content="LUNA Moda Íntima">
+  <meta property="og:description" content="Loja demonstrativa de moda íntima para portfólio.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="LUNA Moda Íntima">
-  <meta property="og:description" content="Conheça o catálogo Luna Moda Íntima e descubra nossos três modelos de calcinhas.">
   <meta property="og:image" content="https://adriano2236.github.io/luna-moda-intima/assets/compartilhamento.jpg">
-  <meta property="og:image:alt" content="Fotografia ilustrativa de moda íntima em tom rosé">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#F8F3EF">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -21,121 +18,52 @@
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="#inicio" aria-label="Luna Moda Íntima, início">
-        <span>LUNA</span><small>Moda íntima</small>
-      </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>Menu</button>
-      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
-        <a href="#categorias">Categorias</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#sobre">Sobre a Luna</a>
-        <a class="nav-contact" href="#atendimento">Atendimento <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
-      </nav>
-    </div>
-  </header>
-
+  <div id="cabecalho"></div>
   <main id="conteudo" tabindex="-1">
-    <section class="hero container" aria-labelledby="titulo-principal">
-      <div class="hero-copy">
-        <p class="eyebrow">Luna Moda Íntima</p>
-        <h1 id="titulo-principal">O conforto de<br class="desktop-break"> ser <em>você.</em></h1>
-        <p>Renda delicada, conforto e elegância. Encontre no catálogo Luna o modelo que combina com o seu dia.</p>
-        <a class="button button-primary" href="#catalogo">Explorar catálogo <span class="arrow arrow-down" aria-hidden="true"></span></a>
-      </div>
-      <figure class="hero-photo">
-        <img src="assets/capa-768.webp" srcset="assets/capa-480.webp 480w, assets/capa-768.webp 768w" sizes="(min-width: 75rem) 590px, (min-width: 48rem) 48vw, 92vw" width="768" height="1006" alt="Conjunto de moda íntima rosé com acabamento em renda" fetchpriority="high">
-        <figcaption class="photo-label">Imagem ilustrativa</figcaption>
-      </figure>
-    </section>
-
-    <section class="category-band" id="categorias" aria-labelledby="titulo-categorias">
-      <div class="container category-inner">
-        <h2 id="titulo-categorias">Categorias</h2>
-        <a href="#catalogo">Calcinhas <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
+    <h1 class="sr-only">Luna Moda Íntima</h1>
+    <section class="hero container" id="campanhas" aria-label="Campanhas da Luna"></section>
+    <section class="benefits" aria-label="Condições comerciais demonstrativas">
+      <div class="container benefits-inner">
+        <p><strong>Compre no varejo</strong><span>Escolha seu modelo favorito</span></p>
+        <p><strong>Revenda Luna</strong><span data-minimo></span></p>
+        <p><strong>Entrega e troca</strong><span>Consulte as condições fictícias</span></p>
       </div>
     </section>
-
-    <section class="catalog container" id="catalogo" aria-labelledby="titulo-catalogo">
+    <section class="container section-space" id="colecoes" aria-labelledby="titulo-colecoes">
+      <p class="eyebrow">Explore a Luna</p>
+      <h2 id="titulo-colecoes">Nossas coleções</h2>
+      <div class="collection-grid" id="lista-colecoes"></div>
+    </section>
+    <section class="edits" aria-label="Lançamentos e ofertas">
+      <div class="container edits-inner">
+        <article><p class="eyebrow">Novidades</p><h2>Lançamentos</h2><a href="#catalogo" data-filtro="lancamentos">Ver lançamentos <span aria-hidden="true">→</span></a></article>
+        <article><p class="eyebrow">Seleção Luna</p><h2>Ofertas</h2><a href="#catalogo" data-filtro="ofertas">Ver ofertas <span aria-hidden="true">→</span></a></article>
+      </div>
+    </section>
+    <section class="container section-space" id="catalogo" aria-labelledby="titulo-catalogo">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">Catálogo Luna</p>
-          <h2 id="titulo-catalogo">Calcinhas</h2>
-        </div>
-        <p>Conheça os modelos e seus detalhes. As fotos são ilustrativas.</p>
+        <div><p class="eyebrow">Moda íntima Luna</p><h2 id="titulo-catalogo" tabindex="-1">Todos os produtos</h2></div>
+        <p id="resultado" role="status"></p>
       </div>
-      <ul class="product-grid">
-        <li class="product-card">
-          <figure>
-            <img src="assets/renda-600.webp" srcset="assets/renda-320.webp 320w, assets/renda-600.webp 600w" sizes="(min-width: 75rem) 375px, (min-width: 48rem) 31vw, (min-width: 38rem) 46vw, 92vw" width="600" height="803" alt="Conjunto rosé escuro com renda, em manequim" loading="lazy" decoding="async">
-            <figcaption class="photo-label">Imagem ilustrativa</figcaption>
-          </figure>
-          <div class="product-copy">
-            <h3>Calcinha Renda Premium</h3>
-            <p>Renda delicada, confortável e sensual para o dia a dia.</p>
-            <a class="product-link" data-product="renda-premium" href="#atendimento" aria-label="Consultar produto, Calcinha Renda Premium">Consultar produto <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
-          </div>
-        </li>
-        <li class="product-card">
-          <figure>
-            <img src="assets/conforto-600.webp" srcset="assets/conforto-320.webp 320w, assets/conforto-600.webp 600w" sizes="(min-width: 75rem) 375px, (min-width: 48rem) 31vw, (min-width: 38rem) 46vw, 92vw" width="600" height="777" alt="Conjunto de moda íntima branco" loading="lazy" decoding="async">
-            <figcaption class="photo-label">Imagem ilustrativa</figcaption>
-          </figure>
-          <div class="product-copy">
-            <h3>Calcinha Conforto</h3>
-            <p>Tecido macio com ajuste perfeito ao corpo.</p>
-            <a class="product-link" data-product="conforto" href="#atendimento" aria-label="Consultar produto, Calcinha Conforto">Consultar produto <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
-          </div>
-        </li>
-        <li class="product-card">
-          <figure>
-            <img src="assets/luxo-600.webp" srcset="assets/luxo-320.webp 320w, assets/luxo-600.webp 600w" sizes="(min-width: 75rem) 375px, (min-width: 48rem) 31vw, (min-width: 38rem) 46vw, 92vw" width="600" height="900" alt="Conjunto de moda íntima roxo com renda" loading="lazy" decoding="async">
-            <figcaption class="photo-label">Imagem ilustrativa</figcaption>
-          </figure>
-          <div class="product-copy">
-            <h3>Calcinha Luxo</h3>
-            <p>Modelo sofisticado com acabamento em renda.</p>
-            <a class="product-link" data-product="luxo" href="#atendimento" aria-label="Consultar produto, Calcinha Luxo">Consultar produto <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="about" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="container about-inner">
-        <div>
-          <p class="eyebrow">Sobre a Luna</p>
-          <h2 id="titulo-sobre">Elegância para<br> todos os dias.</h2>
-        </div>
-        <p>A Luna Moda Íntima reúne modelos que valorizam o conforto e a delicadeza. Explore o catálogo para conhecer as opções de renda, conforto e acabamento que fazem parte da nossa seleção.</p>
+      <div class="catalog-layout">
+        <details class="filters" id="painel-filtros" open>
+          <summary>Filtros e ordenação</summary>
+          <form id="filtros">
+            <label>Categoria<select name="categoria"><option value="">Todas</option></select></label>
+            <label>Tamanho<select name="tamanho"><option value="">Todos</option></select></label>
+            <label>Cor<select name="cor"><option value="">Todas</option></select></label>
+            <label>Preço até <output id="preco-valor" for="preco"></output><input id="preco" name="maximo" type="range" min="0" max="20000" value="20000" step="100"></label>
+            <label>Ordenar por<select name="ordem"><option value="">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select></label>
+            <label class="check"><input name="ofertas" type="checkbox"> Somente ofertas</label>
+            <label class="check"><input name="lancamentos" type="checkbox"> Somente lançamentos</label>
+            <button type="reset" class="button outline">Limpar filtros</button>
+          </form>
+        </details>
+        <div><ul class="product-grid" id="produtos"></ul><div id="vazio" class="empty" hidden><h3>Nenhum produto encontrado</h3><p>Experimente outra busca ou ajuste os filtros.</p><button type="button" class="button outline" id="limpar-vazio">Limpar filtros</button></div></div>
       </div>
-    </section>
-
-    <section class="contact container" id="atendimento" aria-labelledby="titulo-atendimento">
-      <div class="contact-panel">
-        <div>
-          <p class="eyebrow">Atendimento</p>
-          <h2 id="titulo-atendimento">Como podemos ajudar?</h2>
-        </div>
-        <div>
-          <p id="status-atendimento">O atendimento pelo WhatsApp será disponibilizado após a confirmação do número da loja.</p>
-          <a class="button button-primary" id="link-atendimento" hidden>Conversar no WhatsApp <span class="arrow arrow-diagonal" aria-hidden="true"></span></a>
-        </div>
-      </div>
+      <noscript><p>Ative o JavaScript para pesquisar e simular compras. A Luna é um projeto fictício.</p></noscript>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="wordmark" href="#inicio" aria-label="Luna Moda Íntima, voltar ao início"><span>LUNA</span><small>Moda íntima</small></a>
-      <nav aria-label="Navegação do rodapé">
-        <a href="#catalogo">Catálogo</a>
-        <a href="#sobre">Sobre a Luna</a>
-        <a href="#atendimento">Atendimento</a>
-      </nav>
-      <p>© Luna Moda Íntima</p>
-    </div>
-  </footer>
+  <div id="rodape"></div>
 </body>
 </html>
